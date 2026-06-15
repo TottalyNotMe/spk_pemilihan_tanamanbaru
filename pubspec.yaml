@@ -36,7 +36,7 @@ dependencies:
   # Untuk State Management (Agar UI langsung update saat data diubah)
   provider: ^6.1.1
   # Untuk Grafik di halaman Hasil
-  fl_chart: ^0.66.0
+  fl_chart: ^1.2.0
   pdf: ^3.10.0
   printing: ^5.11.0
 

@@ -5,7 +5,7 @@ import '../topsis/topsis_calculator.dart';
 class HasilScreen extends StatefulWidget {
   final Function(int) onNavigate;
 
-  const HasilScreen({Key? key, required this.onNavigate}) : super(key: key);
+  const HasilScreen({super.key, required this.onNavigate});
 
   @override
   State<HasilScreen> createState() => _HasilScreenState();
@@ -105,7 +105,7 @@ class _HasilScreenState extends State<HasilScreen> with SingleTickerProviderStat
                 maxY: 1.0,
                 barTouchData: BarTouchData(
                   touchTooltipData: BarTouchTooltipData(
-                    tooltipBgColor: Colors.green[700], // Perbaikan error getTooltipColor
+                    getTooltipColor: (group) => Colors.green[700]!,
                     getTooltipItem: (group, groupIndex, rod, rodIndex) => BarTooltipItem(
                       '${top5[groupIndex]['nama'].toString().toUpperCase()}\n${rod.toY.toStringAsFixed(3)}',
                       const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
@@ -161,6 +161,7 @@ class _HasilScreenState extends State<HasilScreen> with SingleTickerProviderStat
               LineChartData(
                 lineTouchData: LineTouchData(
                   touchTooltipData: LineTouchTooltipData(
+                    getTooltipColor: (spot) => Colors.blueAccent,
                     getTooltipItems: (List<LineBarSpot> touchedBarSpots) {
                       return touchedBarSpots.map((barSpot) {
                         final val = _hasilRanking[barSpot.x.toInt()];
@@ -207,7 +208,7 @@ class _HasilScreenState extends State<HasilScreen> with SingleTickerProviderStat
                     color: Colors.blueAccent,
                     barWidth: 3,
                     dotData: FlDotData(show: _hasilRanking.length < 20),
-                    belowBarData: BarAreaData(show: true, color: Colors.blue.withOpacity(0.1)),
+                    belowBarData: BarAreaData(show: true, color: Colors.blue.withValues(alpha: 0.1)),
                   ),
                 ],
               ),
