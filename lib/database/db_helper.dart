@@ -14,7 +14,7 @@ class DBHelper {
     return _db!;
   }
 
-  initDB() async {
+  Future<Database> initDB() async {
     var dir = await getApplicationDocumentsDirectory();
     String path = join(dir.path, DB_NAME);
     return await openDatabase(path, version: 1, onCreate: _onCreate);

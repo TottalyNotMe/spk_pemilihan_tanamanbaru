@@ -5,7 +5,7 @@ class AlternatifScreen extends StatefulWidget {
   // Tambahkan fungsi onNavigate di sini
   final Function(int) onNavigate;
 
-  const AlternatifScreen({Key? key, required this.onNavigate}) : super(key: key);
+  const AlternatifScreen({super.key, required this.onNavigate});
 
   @override
   State<AlternatifScreen> createState() => _AlternatifScreenState();
@@ -71,7 +71,7 @@ class _AlternatifScreenState extends State<AlternatifScreen> {
                       keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     ),
                   );
-                }).toList(),
+                }),
               ],
             ),
           ),

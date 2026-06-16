@@ -5,7 +5,7 @@ import '../services/pdf_report_service.dart'; // Sesuaikan path ini dengan lokas
 class HomeScreen extends StatelessWidget {
   final Function(int) onNavigate;
 
-  const HomeScreen({Key? key, required this.onNavigate}) : super(key: key);
+  const HomeScreen({super.key, required this.onNavigate});
 
   @override
   Widget build(BuildContext context) {

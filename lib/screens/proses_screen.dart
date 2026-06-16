@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class ProsesScreen extends StatelessWidget {
   final Function(int) onNavigate; // Fungsi untuk navigasi antar tab
 
-  const ProsesScreen({Key? key, required this.onNavigate}) : super(key: key);
+  const ProsesScreen({super.key, required this.onNavigate});
 
   @override
   Widget build(BuildContext context) {

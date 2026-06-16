@@ -5,7 +5,7 @@ class KriteriaScreen extends StatefulWidget {
   // Tambahkan fungsi onNavigate di sini
   final Function(int) onNavigate;
 
-  const KriteriaScreen({Key? key, required this.onNavigate}) : super(key: key);
+  const KriteriaScreen({super.key, required this.onNavigate});
 
   @override
   State<KriteriaScreen> createState() => _KriteriaScreenState();
@@ -155,7 +155,7 @@ class _KriteriaScreenState extends State<KriteriaScreen> {
                 TextField(controller: bobotController, keyboardType: const TextInputType.numberWithOptions(decimal: true), decoration: const InputDecoration(labelText: 'Bobot (Contoh: 0.25)', border: OutlineInputBorder())),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
-                  value: jenisKriteria,
+                  initialValue: jenisKriteria,
                   items: ['Benefit', 'Cost'].map((label) => DropdownMenuItem(value: label, child: Text(label))).toList(),
                   onChanged: (value) => setModalState(() => jenisKriteria = value!),
                   decoration: const InputDecoration(labelText: 'Jenis', border: OutlineInputBorder()),

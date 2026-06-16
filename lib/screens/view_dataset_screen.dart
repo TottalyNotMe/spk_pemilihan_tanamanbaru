@@ -4,7 +4,7 @@ import '../database/db_helper.dart';
 class ViewDatasetScreen extends StatefulWidget {
   final Function(int) onNavigate;
 
-  const ViewDatasetScreen({Key? key, required this.onNavigate}) : super(key: key);
+  const ViewDatasetScreen({super.key, required this.onNavigate});
 
   @override
   State<ViewDatasetScreen> createState() => _ViewDatasetScreenState();
@@ -63,7 +63,7 @@ class _ViewDatasetScreenState extends State<ViewDatasetScreen> {
             borderRadius: BorderRadius.circular(12),
             clipBehavior: Clip.hardEdge,
             child: DataTable(
-              headingRowColor: MaterialStateProperty.all(Colors.green[700]),
+              headingRowColor: WidgetStateProperty.all(Colors.green[700]),
               dataRowHeight: 50,
               border: TableBorder.all(color: Colors.grey.shade200),
               columns: [
@@ -72,7 +72,7 @@ class _ViewDatasetScreenState extends State<ViewDatasetScreen> {
                 ),
                 ..._kriteriaList.map((k) => DataColumn(
                     label: Text(k['nama'].toString().toUpperCase(), style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white))
-                )).toList(),
+                )),
               ],
               rows: _alternatifList.map((item) {
                 return DataRow(
@@ -85,7 +85,7 @@ class _ViewDatasetScreenState extends State<ViewDatasetScreen> {
                       return DataCell(
                         Text(item[key]?.toString() ?? '0', textAlign: TextAlign.center),
                       );
-                    }).toList(),
+                    }),
                   ],
                 );
               }).toList(),
