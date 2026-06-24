@@ -55,8 +55,9 @@ class DBHelper {
       await db.execute("ALTER TABLE $tableAlternatif ADD COLUMN ${k['nama']} REAL DEFAULT 0.0");
     }
 
-    // 4. Seed Data Alternatif (22 Data Tanaman)
+    // 4. Seed Data Alternatif (50 Data Tanaman)
     List<Map<String, dynamic>> datasetExcel = [
+      // 22 Data Original
       {'nama': 'apple', 'n': 20.8, 'p': 134.22, 'k': 199.89, 'temperature': 22.63, 'humidity': 92.33, 'ph': 5.93, 'rainfall': 112.65},
       {'nama': 'banana', 'n': 100.23, 'p': 82.01, 'k': 50.05, 'temperature': 27.38, 'humidity': 80.36, 'ph': 5.98, 'rainfall': 104.63},
       {'nama': 'blackgram', 'n': 40.02, 'p': 67.47, 'k': 19.24, 'temperature': 29.97, 'humidity': 65.12, 'ph': 7.13, 'rainfall': 67.88},
@@ -79,8 +80,37 @@ class DBHelper {
       {'nama': 'pomegranate', 'n': 18.87, 'p': 18.75, 'k': 40.21, 'temperature': 21.84, 'humidity': 90.13, 'ph': 6.43, 'rainfall': 107.53},
       {'nama': 'rice', 'n': 79.89, 'p': 47.58, 'k': 39.87, 'temperature': 23.69, 'humidity': 82.27, 'ph': 6.43, 'rainfall': 236.18},
       {'nama': 'watermelon', 'n': 99.42, 'p': 17.0, 'k': 50.22, 'temperature': 25.59, 'humidity': 85.16, 'ph': 6.5, 'rainfall': 50.79},
-    ];
 
+      // 28 Data Tambahan Baru
+      {'nama': 'tomato', 'n': 41.2, 'p': 55.4, 'k': 45.1, 'temperature': 24.5, 'humidity': 72.1, 'ph': 6.1, 'rainfall': 85.4},
+      {'nama': 'potato', 'n': 32.5, 'p': 62.3, 'k': 54.2, 'temperature': 18.2, 'humidity': 65.5, 'ph': 5.6, 'rainfall': 72.3},
+      {'nama': 'soybean', 'n': 22.1, 'p': 58.7, 'k': 33.4, 'temperature': 26.1, 'humidity': 61.2, 'ph': 6.5, 'rainfall': 105.2},
+      {'nama': 'wheat', 'n': 85.4, 'p': 42.1, 'k': 41.5, 'temperature': 20.5, 'humidity': 52.3, 'ph': 6.4, 'rainfall': 65.1},
+      {'nama': 'barley', 'n': 52.3, 'p': 31.4, 'k': 32.1, 'temperature': 16.4, 'humidity': 56.7, 'ph': 6.1, 'rainfall': 52.4},
+      {'nama': 'oat', 'n': 61.2, 'p': 41.5, 'k': 42.6, 'temperature': 18.9, 'humidity': 61.4, 'ph': 6.0, 'rainfall': 68.5},
+      {'nama': 'cabbage', 'n': 105.6, 'p': 52.4, 'k': 53.1, 'temperature': 17.5, 'humidity': 82.3, 'ph': 6.6, 'rainfall': 95.2},
+      {'nama': 'carrot', 'n': 31.4, 'p': 42.6, 'k': 62.1, 'temperature': 16.8, 'humidity': 66.4, 'ph': 6.1, 'rainfall': 54.6},
+      {'nama': 'onion', 'n': 52.1, 'p': 41.3, 'k': 63.5, 'temperature': 21.2, 'humidity': 67.8, 'ph': 6.2, 'rainfall': 42.5},
+      {'nama': 'garlic', 'n': 42.5, 'p': 41.8, 'k': 51.4, 'temperature': 18.5, 'humidity': 62.1, 'ph': 6.4, 'rainfall': 52.8},
+      {'nama': 'spinach', 'n': 82.4, 'p': 42.1, 'k': 41.6, 'temperature': 21.5, 'humidity': 76.2, 'ph': 6.6, 'rainfall': 82.4},
+      {'nama': 'lettuce', 'n': 62.3, 'p': 32.4, 'k': 42.1, 'temperature': 17.4, 'humidity': 71.5, 'ph': 6.3, 'rainfall': 62.5},
+      {'nama': 'pepper', 'n': 42.1, 'p': 52.3, 'k': 41.8, 'temperature': 26.4, 'humidity': 66.8, 'ph': 6.1, 'rainfall': 72.6},
+      {'nama': 'cucumber', 'n': 31.8, 'p': 42.5, 'k': 52.4, 'temperature': 24.8, 'humidity': 76.4, 'ph': 6.1, 'rainfall': 82.1},
+      {'nama': 'pumpkin', 'n': 41.5, 'p': 51.4, 'k': 52.1, 'temperature': 23.2, 'humidity': 71.2, 'ph': 6.1, 'rainfall': 62.8},
+      {'nama': 'sunflower', 'n': 51.4, 'p': 42.1, 'k': 41.5, 'temperature': 26.5, 'humidity': 56.4, 'ph': 6.4, 'rainfall': 52.4},
+      {'nama': 'peanut', 'n': 22.4, 'p': 52.1, 'k': 31.8, 'temperature': 27.1, 'humidity': 51.4, 'ph': 6.1, 'rainfall': 62.1},
+      {'nama': 'sugarcane', 'n': 122.4, 'p': 62.5, 'k': 81.4, 'temperature': 31.2, 'humidity': 81.5, 'ph': 6.6, 'rainfall': 155.4},
+      {'nama': 'tea', 'n': 102.5, 'p': 32.1, 'k': 42.4, 'temperature': 21.5, 'humidity': 86.4, 'ph': 5.4, 'rainfall': 205.6},
+      {'nama': 'cocoa', 'n': 82.1, 'p': 41.5, 'k': 52.4, 'temperature': 28.5, 'humidity': 81.2, 'ph': 6.1, 'rainfall': 185.4},
+      {'nama': 'rubber', 'n': 61.4, 'p': 31.8, 'k': 42.5, 'temperature': 28.8, 'humidity': 82.1, 'ph': 5.6, 'rainfall': 205.1},
+      {'nama': 'cassava', 'n': 32.1, 'p': 21.5, 'k': 42.1, 'temperature': 28.4, 'humidity': 66.4, 'ph': 5.6, 'rainfall': 122.5},
+      {'nama': 'sweet potato', 'n': 41.8, 'p': 51.4, 'k': 61.2, 'temperature': 25.1, 'humidity': 71.5, 'ph': 6.1, 'rainfall': 92.4},
+      {'nama': 'yam', 'n': 31.5, 'p': 41.2, 'k': 51.8, 'temperature': 27.2, 'humidity': 76.1, 'ph': 6.1, 'rainfall': 112.5},
+      {'nama': 'sorghum', 'n': 61.2, 'p': 41.5, 'k': 41.8, 'temperature': 29.1, 'humidity': 51.2, 'ph': 6.4, 'rainfall': 62.4},
+      {'nama': 'millet', 'n': 41.5, 'p': 31.2, 'k': 32.1, 'temperature': 31.5, 'humidity': 41.5, 'ph': 6.6, 'rainfall': 42.1},
+      {'nama': 'rye', 'n': 51.2, 'p': 32.4, 'k': 31.5, 'temperature': 15.2, 'humidity': 56.4, 'ph': 6.1, 'rainfall': 52.1},
+      {'nama': 'alfalfa', 'n': 21.5, 'p': 41.8, 'k': 51.4, 'temperature': 21.4, 'humidity': 56.8, 'ph': 6.7, 'rainfall': 62.5},
+    ];
     for (var t in datasetExcel) {
       await db.insert(tableAlternatif, t);
     }
